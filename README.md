@@ -26,8 +26,8 @@ cp /tmp/taz/app.js /tmp/taz/styles.css /tmp/taz/privacy.html /tmp/taz/pi-config.
 cp /tmp/taz/favicon.svg /tmp/taz/favicon-16.png /tmp/taz/favicon-32.png \
    /tmp/taz/apple-touch-icon.png /tmp/taz/header-mark.svg .
 rm -rf venues testnet && cp -r /tmp/taz/venues . && cp -r /tmp/taz/testnet ./testnet
-# then set og:url to https://mtzyousif.github.io/ in index.html
-# and to https://mtzyousif.github.io/testnet/ in testnet/index.html
+# og:url and canonical already point at https://mtzyousif.github.io/ and
+# https://mtzyousif.github.io/testnet/ in the source, so the copy needs no edit.
 ```
 
 Do not edit the app files here directly: the next copy overwrites them.

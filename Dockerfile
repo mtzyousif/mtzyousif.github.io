@@ -3,10 +3,15 @@
 # Base image pinned to the nginx stable line on Alpine.
 FROM nginx:1.30.9-alpine
 
+# The version the image reports about itself. The publish workflow passes the
+# release version (for example 1.1.0) as APP_VERSION. A plain local build says
+# "dev", so an unversioned build never claims to be a published release.
+ARG APP_VERSION=dev
+
 LABEL org.opencontainers.image.title="Taz Trading" \
       org.opencontainers.image.description="Live crypto charting, signal scoring and position-size risk planning. Paper trading only." \
       org.opencontainers.image.source="https://github.com/mtzyousif/mtzyousif.github.io" \
-      org.opencontainers.image.version="1.0.0"
+      org.opencontainers.image.version="${APP_VERSION}"
 
 # Pi Desktop embeds this app in a webview, and the app calls public exchange
 # APIs directly from the browser. The stock nginx config sends no

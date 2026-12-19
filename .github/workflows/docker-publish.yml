@@ -113,6 +113,9 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+          # Stamped into the image's own org.opencontainers.image.version label.
+          build-args: |
+            APP_VERSION=${{ steps.tag.outputs.tag }}
 
       - name: Show the published image
         run: |
